@@ -41,7 +41,7 @@ The source targets C++23, MSVC v145 and Release Win32. The Visual Studio project
 
 ## Visual comparison
 
-See the [interactive Vanilla / HD comparison gallery](https://gxbbykko.github.io/Undercover-HD-User-Interface-Package/) for the optional artwork package.
+See the [Vanilla vs HD Package comparisons](https://github.com/Gxbbykko/Undercover-HD-User-Interface-Package#vanilla-vs-hd-package) for the optional artwork package.
 
 ## Scope
 
