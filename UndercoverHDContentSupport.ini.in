@@ -1,0 +1,12 @@
+[General]
+Enabled=1
+
+[Compatibility]
+FEngLogicalMetrics=1
+; Correct native APT UVs using original-game logical dimensions.
+AptObjectUV=1
+PreferStandaloneArchive=1
+
+[Archives]
+; Larger matching native texture packages only. Up to eight explicit paths.
+Standalone=GLOBAL\GLOBALA.BUN;FRONTEND\BOOTFLOWTEXTURES.BUN;LANGUAGES\LANGUAGETEXTURES.BIN
