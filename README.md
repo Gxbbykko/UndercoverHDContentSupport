@@ -6,7 +6,17 @@ Native HD texture compatibility for **Need for Speed: Undercover (PC)**. Inspire
 
 The ASI enables compatible high-resolution interface textures while preserving original logical dimensions and native texture loading. It does not upscale textures itself, replace the graphics pipeline or require a specific artwork package.
 
-> Versions above are the designated final project versions; downloadable releases are not yet published. The compiled ASI and INI will be distributed exclusively through Nexus Mods after final validation. This repository contains the public source code.
+## Official Downloads
+
+[![Download HD Content Support](https://img.shields.io/badge/Nexus%20Mods-Download%20HD%20Content%20Support-DA8E35?style=for-the-badge)](https://www.nexusmods.com/needforspeedundercover/mods/12)
+
+[![Download HD Package Installer](https://img.shields.io/badge/GitHub-Download%20HD%20Package%20Installer-24292E?style=for-the-badge&logo=github)](https://github.com/Gxbbykko/Undercover-HD-User-Interface-Package/releases/latest)
+
+The compiled ASI and INI are distributed exclusively through Nexus Mods.
+
+The optional HD User Interface Package Binary Installer is distributed through GitHub Releases.
+
+This repository contains the public framework source code under GPLv3.
 
 ## Features
 
