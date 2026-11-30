@@ -1,10 +1,12 @@
 # Undercover HD Content Support
 
+![HDContentSupport v1.2.4 Latest](https://img.shields.io/badge/HDContentSupport-v1.2.4%20Latest-2ea44f) ![HD Package Installer v1.2.2 Latest](https://img.shields.io/badge/HD%20Package%20Installer-v1.2.2%20Latest-2ea44f) ![NFS Undercover v1.0.0.1 Compatible](https://img.shields.io/badge/NFS%20Undercover-v1.0.0.1%20Compatible-0078d4)
+
 Native HD texture compatibility for **Need for Speed: Undercover (PC)**. Inspired by AeroWidescreen's [NFS HD Content Support](https://github.com/AeroWidescreen/NFSHDContentSupport) methodology, implemented independently for Undercover's engine.
 
 The ASI enables compatible high-resolution interface textures while preserving original logical dimensions and native texture loading. It does not upscale textures itself, replace the graphics pipeline or require a specific artwork package.
 
-> Repository preparation in progress. The compiled ASI and INI will be distributed exclusively through Nexus Mods after final validation. This repository contains the public source code.
+> Versions above are the designated final project versions; downloadable releases are not yet published. The compiled ASI and INI will be distributed exclusively through Nexus Mods after final validation. This repository contains the public source code.
 
 ## Features
 
@@ -35,7 +37,11 @@ To remove the framework, close the game and remove only its ASI and INI. Restore
 - [Build instructions](docs/Build.md)
 - [Compatibility reference](docs/Compatibility.md)
 
-The source targets C++23, MSVC v145 and Release Win32. The Visual Studio project automatically creates the ASI and copies the INI into `Release/`.
+The source targets C++23, MSVC v145 and Release Win32. The Visual Studio project automatically creates the ASI and generates the INI from its source template into `Release/`.
+
+## Visual comparison
+
+See the [interactive Vanilla / HD comparison gallery](https://gxbbykko.github.io/Undercover-HD-User-Interface-Package/) for the optional artwork package.
 
 ## Scope
 
