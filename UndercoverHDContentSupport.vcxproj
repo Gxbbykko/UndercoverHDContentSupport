@@ -74,13 +74,23 @@
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\Runtime.cpp" />
     <ClCompile Include="src\AptUvHooks.cpp" />
+    <ClCompile Include="src\NativeGpuTrace.cpp" />
+    <ClCompile Include="src\RadarGeometryHooks.cpp" />
     <ClCompile Include="src\FontHooks.cpp" />
     <ClCompile Include="src\NativeHooks.cpp" />
     <ClCompile Include="src\MemoryFileHooks.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Runtime.h" />
+    <ClInclude Include="src\Settings.h" />
+    <ClInclude Include="src\PoolPolicy.h" />
+    <ClInclude Include="src\PoolExpansion.h" />
     <ClInclude Include="src\AptUvHooks.h" />
+    <ClInclude Include="src\UvTrace.h" />
+    <ClInclude Include="src\GpuTrace.h" />
+    <ClInclude Include="src\NativeGpuTrace.h" />
+    <ClInclude Include="src\RadarGeometryHooks.h" />
+    <ClInclude Include="src\RadarGeometryPolicy.h" />
     <ClInclude Include="src\AptUvPolicy.h" />
     <ClInclude Include="src\TextureRegistry.h" />
     <ClInclude Include="src\FontHooks.h" />
@@ -96,14 +106,16 @@
     <ResourceCompile Include="src\Version.rc" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="UndercoverHDContentSupport.ini.in" />
     <None Include="LICENSE" />
+    <None Include="tests\SettingsTests.cpp" />
+    <None Include="tests\TraceTests.cpp" />
+    <None Include="tests\GpuTraceTests.cpp" />
+    <None Include="tests\RadarGeometryTests.cpp" />
+    <None Include="tests\PoolPolicyTests.cpp" />
+    <None Include="tests\ExecutableProfileTests.cpp" />
     <None Include="tests\ArchivePolicyTests.cpp" />
     <None Include="tests\PolicyTests.cpp" />
     <None Include="tests\AptUvPolicyTests.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <Target Name="CopyConfiguration" AfterTargets="Build">
-    <Copy SourceFiles="$(ProjectDir)UndercoverHDContentSupport.ini.in" DestinationFiles="$(OutDir)UndercoverHDContentSupport.ini" SkipUnchangedFiles="true" />
-  </Target>
 </Project>

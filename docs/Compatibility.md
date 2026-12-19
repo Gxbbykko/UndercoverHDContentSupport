@@ -9,8 +9,9 @@ The source's `src/EngineProfile.h` records these recognized executable identitie
 | Undercover 1.0.0.1 | `6919A24CBDF13D345128AFCEE812C779` |
 | Undercover 1.0.0.1 + Large Address Aware | `76A72D71D1B0BEF68EF2F51BF44A57D9` |
 | M02-R4 (LAA + 768 MiB NFS_PP) | `22ECB5DE49D99ABC82FF411AEA5F78E8` |
+| Validated 1.2.4.6 title profile (LAA, native 569 MiB) | `7D7B0ECE1FE0F52D4622282C412B6761` |
 
-The executable size in this source profile is 10,584,064 bytes. The third profile is a development-validated memory configuration, not a bundled executable or a promise of compatibility with arbitrary executable patches.
+The first three recognized profiles have an executable size of 10,584,064 bytes. The validated 1.2.4.6 title profile has a size of 10,589,456 bytes. Recognition, exact native signatures and initialization state govern patch eligibility; no executable is bundled.
 
 ## Texture policy
 
@@ -22,7 +23,9 @@ The executable size in this source profile is 10,584,064 bytes. The third profil
 
 ## Native memory
 
-During full HD package development, frontend transition allocation failures occurred with the original 569 MiB NFS_PP pool. The 768 MiB native pool configuration with Large Address Aware resolved the observed failures in the tested configuration. The supplied ASI recognizes this configuration but does not itself enlarge the pool or change the executable. Final distribution instructions for obtaining a compatible configuration must be settled before the artwork release.
+During full HD package development, frontend transition allocation failures occurred with the original 569 MiB NFS_PP pool. The 1.2.4.6 ASI safely widens the original native configuration token to 768 MiB on the exact validated title profile before pool construction, without modifying the executable on disk. Live range verification confirmed 805,306,368 nominal bytes with all twelve patches installed. Full HD Xbox prompts and career gameplay were confirmed with ImproveGamepadSupport=1. The final ASI-only release build was also confirmed working.
+
+The native expansion, targeted radar geometry fix and GPU observation hooks remain restricted to the exact validated 1.2.4.6 title profile. The three prior recognized published identities retain their previous patch policy. If initialization is already complete or signatures differ, the pool patch refuses to write. This is not a guarantee of compatibility with other executables or arbitrary HD assets.
 
 ## Validated configurations and limits
 

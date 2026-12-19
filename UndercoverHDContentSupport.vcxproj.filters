@@ -13,10 +13,6 @@
       <UniqueIdentifier>{AD9ED2FE-40E3-5B03-972C-D03680B9B801}</UniqueIdentifier>
       <Extensions>rc;ico;res</Extensions>
     </Filter>
-    <Filter Include="Configuration">
-      <UniqueIdentifier>{68E892B1-A74B-5714-8060-986D748ABB35}</UniqueIdentifier>
-      <Extensions>ini</Extensions>
-    </Filter>
     <Filter Include="Tests">
       <UniqueIdentifier>{218AEEA1-166B-587F-8944-DDFDC71E9EB2}</UniqueIdentifier>
     </Filter>
@@ -26,6 +22,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\RadarGeometryHooks.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\NativeGpuTrace.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\dllmain.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -46,6 +48,21 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\UvTrace.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GpuTrace.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\RadarGeometryHooks.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\RadarGeometryPolicy.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\NativeGpuTrace.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\AptUvHooks.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -53,6 +70,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\AptUvPolicy.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\PoolPolicy.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\PoolExpansion.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Settings.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\Runtime.h">
@@ -89,8 +115,23 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="UndercoverHDContentSupport.ini.in">
-      <Filter>Configuration</Filter>
+    <None Include="tests\ExecutableProfileTests.cpp">
+      <Filter>Tests</Filter>
+    </None>
+    <None Include="tests\PoolPolicyTests.cpp">
+      <Filter>Tests</Filter>
+    </None>
+    <None Include="tests\RadarGeometryTests.cpp">
+      <Filter>Tests</Filter>
+    </None>
+    <None Include="tests\GpuTraceTests.cpp">
+      <Filter>Tests</Filter>
+    </None>
+    <None Include="tests\TraceTests.cpp">
+      <Filter>Tests</Filter>
+    </None>
+    <None Include="tests\SettingsTests.cpp">
+      <Filter>Tests</Filter>
     </None>
     <None Include="LICENSE">
       <Filter>Documentation</Filter>

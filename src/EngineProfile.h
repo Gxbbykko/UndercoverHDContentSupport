@@ -22,6 +22,23 @@ inline constexpr std::array<std::uint8_t, 16> executableM02R4Md5{ {
     0x82, 0xFF, 0x41, 0xEA,
     0xEA, 0x5F, 0x78, 0xE8
 } };
+// Private test, 2026-12-18. This exact file was reported at the title screen.
+// Its identity says nothing about the NFS_PP pool or texture compatibility.
+inline constexpr std::uint64_t testSize = 10589456;
+inline constexpr std::array<std::uint8_t,16> testMd5{{
+    0x7D, 0x7B, 0x0E, 0xCE, 0x1F, 0xE0, 0xF5, 0x2D,
+    0x46, 0x22, 0x28, 0x2C, 0x41, 0x2B, 0x67, 0x61
+}};
+enum class Profile { unsupported, published, titleTest };
+constexpr bool knownLength(std::uint64_t n) noexcept {
+    return n == executableSize || n == testSize;
+}
+constexpr Profile identify(std::uint64_t n, const std::array<std::uint8_t,16>& digest) noexcept {
+    if (n == testSize && digest == testMd5) return Profile::titleTest;
+    if (n == executableSize && (digest == executableMd5 || digest == executableLaaMd5 ||
+                                digest == executableM02R4Md5)) return Profile::published;
+    return Profile::unsupported;
+}
 struct Site {
     std::string_view name;
     std::uint32_t rva;
@@ -49,6 +66,17 @@ inline constexpr std::array<Site,12> observationSites{{
     {"Native payload copy",0x37C768,{0xE8,0x9B,0x1B,0x13,0x00},5},
     {"Native SetTexture",0x367518,{0xFF,0xD1},2}
 }};
+inline constexpr Site memorySite{"Memory file lookup",0x2A5A00,{0x8B,0x44,0x24,0x04,0x56,0x57},6};
+inline constexpr Site uvSite{"APT object UV normalization",0x43597C,{0xD8,0x74,0x24,0x0C,0x8B,0x06},6};
+struct Checks {
+    bool fonts, observations, memory, uv;
+    constexpr bool complete() const noexcept { return fonts && observations && memory && uv; }
+};
+// All 18 original sites must match before the first write on the additional profile.
+// Public profiles retain each installer's existing policy.
+constexpr bool mayStart(Profile p, const Checks& checks) noexcept {
+    return p == Profile::published || (p == Profile::titleTest && checks.complete());
+}
 inline constexpr unsigned descriptorFromFontContext = 0x14;
 inline constexpr unsigned descriptorHash = 0x0C;
 inline constexpr unsigned descriptorWidth = 0x28;
